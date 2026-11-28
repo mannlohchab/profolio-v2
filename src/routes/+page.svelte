@@ -135,7 +135,7 @@
 		{
 			name: 'LinkedIn',
 			icon: /** @type {'linkedin'} */ ('linkedin'),
-			href: 'https://linkedin.com/in/mann-lohchab-4bb336364',
+			href: null,
 			hover: {
 				name: 'Mann Lohchab',
 				handle: 'in/mann-lohchab-4bb336364',
@@ -291,16 +291,23 @@
 							bannerSrc={social.hover.bannerSrc ?? null}
 							stats={social.hover.stats}
 						>
-							<a
-								href={social.href}
-								class="pill pill-icon"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label={social.name}
-							>
-								<NucleoIcon name={social.icon} size={16} />
-								<span>{social.name}</span>
-							</a>
+							{#if social.href}
+								<a
+									href={social.href}
+									class="pill pill-icon"
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={social.name}
+								>
+									<NucleoIcon name={social.icon} size={16} />
+									<span>{social.name}</span>
+								</a>
+							{:else}
+								<span class="pill pill-icon is-static">
+									<NucleoIcon name={social.icon} size={16} />
+									<span>{social.name}</span>
+								</span>
+							{/if}
 						</SocialHoverCard>
 					{:else}
 						<a
@@ -1043,6 +1050,10 @@
 
 	.pill-icon {
 		color: var(--text-muted);
+	}
+
+	.pill.is-static {
+		cursor: default;
 	}
 
 	.pill-icon :global(svg.nucleo-icon) {
