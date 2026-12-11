@@ -18,6 +18,7 @@
 		tech: TechItem[];
 		focus?: TechItem[];
 		blurred?: boolean;
+		badge?: string[];
 	};
 
 	const icon = (name: string, src: string, invertDark = false): TechItem => ({
@@ -57,6 +58,7 @@
 			location: 'Remote · India',
 			src: '/ghostway.webp',
 			href: 'https://ghostway.in',
+			badge: ['Delivered', '500+ orders', 'successfully'],
 			description: [
 				'Co-founding Ghostway.in, a food startup focused on modern dining experiences and digital-first operations.',
 				'Shaping product direction, brand, and go-to-market alongside technical and operational foundations.',
@@ -78,7 +80,6 @@
 			dates: '2024 — Present',
 			location: 'India',
 			src: '/kmos.webp',
-			href: 'https://kmos.kmos.workers.dev/',
 			blurred: true,
 			description: [
 				'Co-founding and advising KMOS, a software collective that designs and builds websites, apps, and the systems that run them.',
@@ -158,44 +159,66 @@
 
 			<div class="details" class:open={isOpen}>
 				<div class="details-inner">
-					{#if item.tech.length}
-						<div class="tech-block">
-							<h4 class="detail-heading">Technologies &amp; Tools</h4>
-							<div class="tech-row">
-								{#each item.tech as tech}
-									<span class="tech-chip" title={tech.name}>
-										{#if tech.src}
-											<img
-												src={tech.src}
-												alt=""
-												class="tech-icon"
-												class:invert-dark={!!tech.invertDark}
-												width="18"
-												height="18"
-												loading="lazy"
-												decoding="async"
-											/>
-										{:else}
-											<span class="tech-fallback" aria-hidden="true"
-												>{tech.name.slice(0, 1)}</span
-											>
-										{/if}
-										<span class="tech-label">{tech.name}</span>
-									</span>
-								{/each}
+					<div class="detail-top" class:with-badge={!!item.badge}>
+						<div class="detail-main">
+							{#if item.tech.length}
+								<div class="tech-block">
+									<h4 class="detail-heading">Technologies &amp; Tools</h4>
+									<div class="tech-row">
+										{#each item.tech as tech}
+											<span class="tech-chip" title={tech.name}>
+												{#if tech.src}
+													<img
+														src={tech.src}
+														alt=""
+														class="tech-icon"
+														class:invert-dark={!!tech.invertDark}
+														width="18"
+														height="18"
+														loading="lazy"
+														decoding="async"
+													/>
+												{:else}
+													<span class="tech-fallback" aria-hidden="true"
+														>{tech.name.slice(0, 1)}</span
+													>
+												{/if}
+												<span class="tech-label">{tech.name}</span>
+											</span>
+										{/each}
+									</div>
+								</div>
+							{/if}
+							{#if item.focus?.length}
+								<div class="focus-block">
+									<h4 class="detail-heading">Focused on</h4>
+									<ul class="desc-list">
+										{#each item.focus as focus}
+											<li>{focus.name}</li>
+										{/each}
+									</ul>
+								</div>
+							{/if}
+						</div>
+						{#if item.badge}
+							<div class="exp-badge" role="img" aria-label={item.badge.join(' ')}>
+								<svg class="burst" viewBox="0 0 240 148" aria-hidden="true">
+									<polygon
+										points="120.0,16.0 138.2,31.1 165.1,21.7 171.1,39.6 201.3,37.8 193.9,54.9 221.4,61.1 202.0,74.0 221.4,86.9 193.9,93.1 201.3,110.2 171.1,108.4 165.1,126.3 138.2,116.9 120.0,132.0 101.8,116.9 74.9,126.3 68.9,108.4 38.7,110.2 46.1,93.1 18.6,86.9 38.0,74.0 18.6,61.1 46.1,54.9 38.7,37.8 68.9,39.6 74.9,21.7 101.8,31.1"
+										fill="#fff"
+										stroke="#111"
+										stroke-width="8"
+										stroke-linejoin="round"
+									/>
+								</svg>
+								<span class="exp-badge-copy">
+									{#each item.badge as line}
+										<span>{line}</span>
+									{/each}
+								</span>
 							</div>
-						</div>
-					{/if}
-					{#if item.focus?.length}
-						<div class="focus-block">
-							<h4 class="detail-heading">Focused on</h4>
-							<ul class="desc-list">
-								{#each item.focus as focus}
-									<li>{focus.name}</li>
-								{/each}
-							</ul>
-						</div>
-					{/if}
+						{/if}
+					</div>
 					<div class="done-block">
 						<h4 class="detail-heading">What I've done</h4>
 						<ul class="desc-list">
@@ -472,6 +495,56 @@
 		color: var(--text-muted);
 	}
 
+	.detail-top {
+		display: block;
+	}
+
+	.detail-top.with-badge {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.detail-main {
+		min-width: 0;
+		flex: 1;
+	}
+
+	.exp-badge {
+		position: relative;
+		display: grid;
+		place-items: center;
+		flex: 0 0 auto;
+		width: 168px;
+		height: 104px;
+		margin: 0 0 0.4rem;
+	}
+
+	.burst {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.exp-badge-copy {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		color: #111;
+		font-family: 'Inter', system-ui, sans-serif;
+		font-weight: 800;
+		font-size: 11.5px;
+		line-height: 1.05;
+		letter-spacing: 0.04em;
+		text-align: center;
+		text-transform: uppercase;
+	}
+
 	.tech-block,
 	.focus-block {
 		margin-bottom: 1.1rem;
@@ -580,6 +653,17 @@
 	:global(.dark) .tech-chip:focus-visible {
 		background: color-mix(in srgb, var(--card-bg) 70%, #fff 6%);
 		box-shadow: none;
+	}
+
+	@media (max-width: 560px) {
+		.detail-top.with-badge {
+			flex-direction: column;
+			align-items: flex-end;
+		}
+
+		.detail-main {
+			width: 100%;
+		}
 	}
 
 	@media (min-width: 900px) {
