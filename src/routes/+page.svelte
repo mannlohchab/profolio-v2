@@ -96,6 +96,19 @@
 		img.replaceWith(mark);
 	}
 
+	const personJsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: 'Mann Lohchab',
+		url: 'https://mann.expert',
+		description: 'Software Engineer · Full Stack Developer',
+		sameAs: [
+			'https://github.com/mannlohchab',
+			'https://linkedin.com/in/mann-lohchab-4bb336364',
+			'https://x.com/manns_dream'
+		]
+	}).replace(/</g, '\\u003c');
+
 	const socials = [
 		{
 			name: 'GitHub',
@@ -163,6 +176,7 @@
 <svelte:head>
 	<title>Mann Lohchab</title>
 	<meta name="description" content="Mann Lohchab — Software Engineer & Full Stack Developer" />
+	{@html `<script type="application/ld+json">${personJsonLd}</script>`}
 </svelte:head>
 
 <RightNavbar />
