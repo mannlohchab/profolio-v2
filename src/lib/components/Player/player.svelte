@@ -4,16 +4,16 @@
 
 	/** Card shows track metadata; playback uses the linked YouTube audio. */
 	const song = {
-		title: 'M.',
-		artist: 'Anıl Emre Daldal',
-		album: 'M. — Single',
-		year: '2020',
-		duration: '3:43',
-		streams: '6,747,370',
-		cover: '/music/anil-emre-daldal-m-cover.jpg',
-		avatar: '/music/anil-emre-daldal-avatar.jpg',
-		youtube: 'https://youtu.be/41IaR01vEb0',
-		videoId: '41IaR01vEb0'
+		title: 'Clarity',
+		artist: 'Zedd (ft. Foxes)',
+		album: 'Clarity',
+		year: '2012',
+		duration: '4:31',
+		streams: '947,736,133',
+		cover: '/music/zedd-clarity-cover.jpg',
+		avatar: '/music/zedd-avatar.jpg',
+		youtube: 'https://youtu.be/IxxstCcJlsc',
+		videoId: 'IxxstCcJlsc'
 	};
 
 	let playing = false;
