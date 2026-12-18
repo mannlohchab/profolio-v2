@@ -1,0 +1,44 @@
+---
+title: 'Oriental'
+year: '2026'
+stack: ['TypeScript', 'Deno', 'React']
+order: 0
+site: 'https://oriental.mann.expert'
+preview: '/projects/oriental-preview.png'
+previewAlt: 'Oriental: a welcoming home for your app and its data. A project drawn in layers, with its database on top and its functions inside.'
+mark: '/projects/oriental-mark.svg'
+markDark: '/projects/oriental-mark-dark.svg'
+drift: ['#ff5a36', '#ffae1f', '#37c978', '#22b3f0', '#7c5cff']
+---
+
+A one-stop backend for hobbyists building with AI agents. Every project gets its own o1 database, with JavaScript functions deployed right beside it, all behind an API an agent can drive end to end: create the project, shape the schema, ship the function. Snapshots run along the way, so when the agent gets it wrong you restore and keep going. Your data is always yours to export as a single file.
+
+<ol class="agent-log" aria-label="An agent building a product on Oriental">
+	<li>
+		<span class="who">agent</span>
+		<span class="act">create project "notes"</span>
+		<span class="res ok">o1 database ready</span>
+	</li>
+	<li>
+		<span class="who">agent</span>
+		<span class="act">CREATE TABLE posts (…)</span>
+		<span class="res ok">done</span>
+	</li>
+	<li>
+		<span class="who">agent</span>
+		<span class="act">deploy function "feed"</span>
+		<span class="res ok">live</span>
+	</li>
+	<li>
+		<span class="who">agent</span>
+		<span class="act">DROP TABLE posts</span>
+		<span class="res bad">oops</span>
+	</li>
+	<li>
+		<span class="who you">you</span>
+		<span class="act">restore snapshot 14:02</span>
+		<span class="res ok">back</span>
+	</li>
+</ol>
+
+Next: S3 storage and connections to outside databases.

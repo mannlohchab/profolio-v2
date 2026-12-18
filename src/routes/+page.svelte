@@ -31,6 +31,26 @@
 		.slice(0, 2);
 
 	/**
+	 * Squares that drift in from a project card's bottom-right corner on hover,
+	 * as [column, row] counted from that corner. Colours come from the project's `drift`.
+	 * @type {[number, number][]}
+	 */
+	const driftCells = [
+		[0, 0],
+		[1, 0],
+		[0, 1],
+		[2, 0],
+		[1, 1],
+		[0, 2],
+		[3, 0],
+		[2, 1],
+		[4, 0],
+		[1, 2],
+		[5, 1],
+		[3, 2]
+	];
+
+	/**
 	 * Stack icons — local branded SVGs under /static/icons (Simple Icons colors + customs).
 	 * `invertDark` only for near-black marks that need a light version in dark mode.
 	 * @type {{ name: string, src: string, branded?: boolean, invertDark?: boolean }[]}
@@ -190,17 +210,8 @@
 	<div class="hline hline-banner" aria-hidden="true"></div>
 	<div class="hline hline-profile" aria-hidden="true"></div>
 
-	{#each [
-		{ top: '22vh', side: 'left' },
-		{ top: '22vh', side: 'right' },
-		{ top: 'calc(22vh + 112px)', side: 'left' },
-		{ top: 'calc(22vh + 112px)', side: 'right' }
-	] as node}
-		<div
-			class="node {node.side}"
-			aria-hidden="true"
-			style:top={node.top}
-		></div>
+	{#each [{ top: '22vh', side: 'left' }, { top: '22vh', side: 'right' }, { top: 'calc(22vh + 112px)', side: 'left' }, { top: 'calc(22vh + 112px)', side: 'right' }] as node}
+		<div class="node {node.side}" aria-hidden="true" style:top={node.top}></div>
 	{/each}
 
 	<!-- Banner cell -->
@@ -270,8 +281,8 @@
 				I build elegant web applications using <span class="skill-badge">TypeScript</span>,
 				<span class="skill-badge">React</span>, and <span class="skill-badge">Svelte</span>. On the
 				backend, I leverage <span class="skill-badge">Hono</span>,
-				<span class="skill-badge">Bun</span>, and <span class="skill-badge">MongoDB</span>. Recently,
-				I've been expanding my systems programming and data engineering skills with
+				<span class="skill-badge">Bun</span>, and <span class="skill-badge">MongoDB</span>.
+				Recently, I've been expanding my systems programming and data engineering skills with
 				<span class="skill-badge">Rust</span>, <span class="skill-badge">Python</span>, and
 				<span class="skill-badge">PostgreSQL</span>. Enthusiastic about
 				<span class="skill-badge">Zig</span>.
@@ -324,11 +335,7 @@
 							{/if}
 						</SocialHoverCard>
 					{:else}
-						<a
-							href={social.href}
-							class="pill pill-icon"
-							aria-label={social.name}
-						>
+						<a href={social.href} class="pill pill-icon" aria-label={social.name}>
 							<NucleoIcon name={social.icon} size={16} />
 							<span>{social.name}</span>
 						</a>
@@ -382,11 +389,42 @@
 						target={project.metadata.site ? '_blank' : undefined}
 						rel={project.metadata.site ? 'noopener noreferrer' : undefined}
 					>
-						<h3 class="project-title">{project.metadata.title}</h3>
+						{#if project.metadata.preview}
+							<div class="project-preview">
+								<img
+									src={project.metadata.preview}
+									alt={project.metadata.previewAlt || project.metadata.title}
+									width="1200"
+									height="630"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						{/if}
+						<div class="project-head">
+							{#if project.metadata.mark}
+								<span class="project-mark" aria-hidden="true">
+									<img src={project.metadata.markDark || project.metadata.mark} alt="" />
+								</span>
+							{/if}
+							<h3 class="project-title">{project.metadata.title}</h3>
+						</div>
 						{#if project.metadata.stack}
 							<p class="project-meta">{project.metadata.stack.join(' · ')}</p>
 						{/if}
 						<p class="project-year">{project.metadata.year}</p>
+						{#if project.metadata.drift}
+							<span class="drift" aria-hidden="true">
+								{#each driftCells as [col, row], i}
+									<span
+										class="drift-cell"
+										style="--col: {col}; --row: {row}; --c: {project.metadata.drift[
+											i % project.metadata.drift.length
+										]};"
+									></span>
+								{/each}
+							</span>
+						{/if}
 					</a>
 				{/each}
 			</div>
@@ -511,7 +549,6 @@
 				</div>
 			</div>
 		</section>
-
 	</div>
 </div>
 
@@ -652,7 +689,11 @@
 	.banner-fade-bottom {
 		inset: auto 0 0 0;
 		height: 2.5rem;
-		background: linear-gradient(to top, color-mix(in srgb, var(--bg) 90%, transparent), transparent);
+		background: linear-gradient(
+			to top,
+			color-mix(in srgb, var(--bg) 90%, transparent),
+			transparent
+		);
 	}
 
 	.banner-fade-left,
@@ -660,13 +701,21 @@
 		top: 0;
 		bottom: 0;
 		width: 2rem;
-		background: linear-gradient(to right, color-mix(in srgb, var(--bg) 85%, transparent), transparent);
+		background: linear-gradient(
+			to right,
+			color-mix(in srgb, var(--bg) 85%, transparent),
+			transparent
+		);
 	}
 
 	.banner-fade-right {
 		right: 0;
 		left: auto;
-		background: linear-gradient(to left, color-mix(in srgb, var(--bg) 85%, transparent), transparent);
+		background: linear-gradient(
+			to left,
+			color-mix(in srgb, var(--bg) 85%, transparent),
+			transparent
+		);
 	}
 
 	.profile-cell {
@@ -1149,13 +1198,15 @@
 	}
 
 	.project-card {
+		position: relative;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
 		padding: 1rem;
-		border: 1px solid var(--border);
+		border: 1px solid #1f1f22;
 		border-radius: 12px;
-		background: color-mix(in srgb, var(--card-bg) 80%, transparent);
+		background: #000;
 		text-decoration: none;
 		transition:
 			border-color 0.2s ease,
@@ -1164,23 +1215,114 @@
 	}
 
 	.project-card:hover {
-		border-color: color-mix(in srgb, var(--border) 60%, var(--text) 20%);
-		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+		border-color: #3f3f46;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 		transform: translateY(-1px);
+	}
+
+	.project-preview {
+		margin: -0.35rem -0.35rem 0.5rem;
+		overflow: hidden;
+		border: 1px solid #1f1f22;
+		border-radius: 8px;
+		aspect-ratio: 1200 / 630;
+		background: #0a0a0a;
+	}
+
+	.project-preview img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.project-preview img {
+		filter: brightness(0.9);
+	}
+
+	.project-card:hover .project-preview img {
+		transform: scale(1.02);
+	}
+
+	.project-head {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.project-mark {
+		display: inline-flex;
+		flex-shrink: 0;
+		width: 18px;
+		height: 18px;
+	}
+
+	.project-mark img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.project-card:hover .project-mark img {
+		transform: rotate(60deg);
+	}
+
+	.drift {
+		position: absolute;
+		right: 0.75rem;
+		bottom: 0.75rem;
+		pointer-events: none;
+	}
+
+	.drift-cell {
+		position: absolute;
+		right: calc(var(--col) * 9px);
+		bottom: calc(var(--row) * 9px);
+		width: 7px;
+		height: 7px;
+		border-radius: 1.5px;
+		background: var(--c);
+		opacity: 0;
+		transform: translate(4px, 4px);
+		transition:
+			opacity 0.35s ease,
+			transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+		transition-delay: calc((var(--col) + var(--row)) * 35ms);
+	}
+
+	.project-card:hover .drift-cell,
+	.project-card:focus-visible .drift-cell {
+		opacity: calc(1 - (var(--col) + var(--row)) * 0.14);
+		transform: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-preview img,
+		.project-mark img,
+		.drift-cell {
+			transition: none;
+		}
+
+		.project-card:hover .project-preview img,
+		.project-card:hover .project-mark img {
+			transform: none;
+		}
 	}
 
 	.project-title {
 		margin: 0;
 		font-size: 0.95rem;
 		font-weight: 600;
-		color: var(--text);
+		color: #fafafa;
 	}
 
 	.project-meta,
 	.project-year {
 		margin: 0;
 		font-size: 0.8rem;
-		color: var(--text-muted);
+		color: #a1a1aa;
 	}
 
 	.gitcal-wrap {

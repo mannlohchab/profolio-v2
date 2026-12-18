@@ -16,7 +16,8 @@ Home: https://mann.expert
 - BhaaratMind — Foundational Backend Engineer (2026 — Present, India). Leading backend architecture for BhaaratMind AI products built for India across 22+ languages. https://bhaaratmind.com
 - Ghostway — Co-founder (2026 — Present, Remote · India). Co-founding Ghostway.in, a food startup focused on modern dining experiences and digital-first operations. https://ghostway.in
 - KMOS — Co-founder & Adviser (2024 — Present, India). Co-founding and advising KMOS, a software collective that designs and builds websites, apps, and the systems that run them. https://mann.expert/#experience
-- klasc.space (2026, React · TypeScript). A workspace where chat, voice, and boards share one room. https://klasc.space
+- Oriental (2026, TypeScript · Deno · React). A one-stop backend for hobbyists building with AI agents: every project gets its own o1 database with JavaScript functions deployed beside it, behind an API an agent can drive end to end, with snapshots to restore when it gets something wrong. Next: S3 storage and connections to outside databases. https://oriental.mann.expert (preview: https://mann.expert/projects/oriental-preview.png)
+- klasc.space (2026, React · TypeScript). A workspace where chat, voice, and boards share one room. https://klasc.space (preview: https://mann.expert/projects/klasc-preview.png)
 - Edge (2026, TypeScript · Bun). Modular high-performance backend framework built natively for Bun. https://github.com/mannlohchab/Edge
 - SDGC — Separation-Driven Graph Coloring (2026, Python). Research companion for a unified scoring-based heuristic for constraint-aware graph coloring, co-authored with Dr. R.P. Yadav at SRM University. https://github.com/mannlohchab/SDGC
 - zledger (2026, Zig · Node.js · Python). Exchange orderbook, ledger, and matching engine powered by a Zig Node-API native addon. https://github.com/mannlohchab/zledger
