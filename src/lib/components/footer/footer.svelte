@@ -5,7 +5,7 @@
 	const links = [
 		{ name: 'GitHub', url: 'https://github.com/mannlohchab', icon: 'github' },
 		{ name: 'LinkedIn', url: 'https://linkedin.com/in/mann-lohchab-4bb336364', icon: 'linkedin' },
-		{ name: 'X', url: 'https://x.com/manns_dream', icon: 'x' },
+		{ name: 'X', url: 'https://x.com/quietttmann', icon: 'x' },
 		{ name: 'Email', url: 'mailto:mannworks.dev@gmail.com', icon: 'envelope' }
 	];
 </script>
@@ -37,7 +37,18 @@
 	<div class="footer-bottom">
 		<p class="copyright">© {new Date().getFullYear()} Mann Lohchab. All rights reserved.</p>
 		<p class="built-with">
-			Built with <a href="https://svelte.dev" target="_blank" class="svelte-link" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/svelte/ff3e00" alt="Svelte logo" class="svelte-footer-icon" loading="lazy" />Svelte</a>
+			Built with <a
+				href="https://svelte.dev"
+				target="_blank"
+				class="svelte-link"
+				rel="noopener noreferrer"
+				><img
+					src="https://cdn.simpleicons.org/svelte/ff3e00"
+					alt="Svelte logo"
+					class="svelte-footer-icon"
+					loading="lazy"
+				/>Svelte</a
+			>
 		</p>
 	</div>
 </footer>
@@ -63,33 +74,12 @@
 	}
 
 	.footer-brand {
-		position: relative;
-		display: inline-block;
 		margin: 0 0 8px;
 		font-family: 'Playfair Display', 'Georgia', serif;
 		font-style: italic;
 		font-size: 1.4rem;
-		color: #000;
+		color: var(--text);
 		font-weight: 500;
-		padding: 4px 10px;
-		z-index: 1;
-	}
-
-	.footer-brand::before {
-		content: '';
-		position: absolute;
-		top: 10%;
-		left: 0;
-		width: 100%;
-		height: 80%;
-		background: #ffb6c1;
-		z-index: -1;
-		border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-		transform: rotate(-1.5deg);
-	}
-
-	:global(.dark) .footer-brand {
-		color: #000;
 	}
 
 	.footer-tagline {
@@ -112,7 +102,10 @@
 		height: 28px;
 		color: var(--text);
 		opacity: 0.85;
-		transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease,
+			color 0.2s ease;
 	}
 
 	.icon :global(svg.nucleo-icon) {
@@ -134,7 +127,8 @@
 		border-top: 1px dashed var(--border);
 	}
 
-	.copyright, .built-with {
+	.copyright,
+	.built-with {
 		font-size: 0.85rem;
 		color: var(--text-muted);
 		margin: 0;

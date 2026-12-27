@@ -6,7 +6,9 @@ export const load: ServerLoad = async () => {
 	return {
 		posts: posts.map((post) => ({
 			...post,
-			date: formatPostDate(post.date)
+			date: formatPostDate(post.date),
+			day: new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }),
+			year: new Date(post.date).getFullYear()
 		}))
 	};
 };

@@ -38,15 +38,15 @@ The homepage top nav is hidden (`isHome` in `+layout.svelte`). Inner pages get t
 
 ### Projects
 
-Add a `.md` or `.mdx` file under `src/lib/projects/`. mdsvex exports frontmatter as `metadata`. The pages read `title`, `year`, `stack`, `order`, and optional `site`. Both `/` and `/projects` sort by `metadata.order` ascending. The homepage then `.slice(0, 2)`. A new project with a high `order` will not show on the homepage.
+Add a `.md` or `.mdx` file under `src/lib/projects/`. mdsvex exports frontmatter as `metadata`. The pages read `title`, `year`, `stack` (tools grouped by role, such as `Database: ['PostgreSQL']`), `order`, and optional `site`. Both `/` and `/projects` sort by `metadata.order` ascending. The homepage then `.slice(0, 2)`. A new project with a high `order` will not show on the homepage.
 
-The body is rendered with `<svelte:component this={project.component} />`. Stack chips on `/projects` use `cdn.simpleicons.org` via the `iconMap` in that page. That map is separate from `static/icons/`. An unmapped stack name renders as text with no icon.
+The body is rendered with `<svelte:component this={project.component} />`. Both pages render `stack` as text with `$lib/components/ProjectStack.svelte`.
 
 Project markdown is highlighted by the Shiki instance in `svelte.config.js`, which only loads `zig`, `js`, `ts`, `bash`, and `json`. A fence in another language can fail the highlight step. Blog posts use a different highlighter (see below).
 
 ### Posts
 
-`listPosts()` and `getPost()` read `src/lib/posts/*.md`, then also `GET https://api.github.com/repos/mannlohchab/blogs/contents/` and each file's `download_url`. No auth, no cache. Any failure returns `[]` for the remote set, so the blog silently drops GitHub posts under rate limit or network errors.
+`listPosts()` and `getPost()` read `src/lib/posts/*.md`, then also `GET https://api.github.com/repos/mannlohchab/blogs/contents/` and each file's `download_url`. No auth; a successful answer is kept in memory for five minutes. Any failure returns `[]` for the remote set, so the blog silently drops GitHub posts under rate limit or network errors.
 
 Local wins on slug collision. Publish rules:
 
@@ -57,6 +57,8 @@ Local wins on slug collision. Publish rules:
 Homepage `load` returns only the two newest posts, dates already formatted with `formatPostDate` (`en-US`, long). `/blogs` returns the full list, also preformatted. Do not format dates again in the page.
 
 `/blogs/[slug]` compiles with its own Shiki instance (`zig`, `js`, `ts`, `bash`, `json`, `html`, `css`, `svelte`, `c`, `rust`). Unknown langs fall back to `text`. `<script>` tags are stripped before `{@html}`. TOC entries come only from `##` headings. The sidebar renders only when there is more than one. Heading ids are slugified and injected onto `<h2>` if missing. `###` and deeper are not in the TOC.
+
+An empty `<div data-demo="laya"></div>` in a post is replaced by `$lib/components/laya/LayaExplorer.svelte`. `data-demo="laya-model"` does the same with `LayaModel.svelte`, the three.js view of all layers, which also has its own page at `/laya`. It reads `static/laya/`, recorded from the `laya-candle` repo; the model does not run in the browser.
 
 Cover images are public paths (for example `/blog/zledger-hero.jpg` in `static/`).
 

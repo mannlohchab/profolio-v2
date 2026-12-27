@@ -213,7 +213,8 @@
 		else {
 			const span = tops[index + 1] - tops[index];
 			const progress = span > 0 ? (anchor - tops[index]) / span : 0;
-			next = lengths[index] + Math.min(1, Math.max(0, progress)) * (lengths[index + 1] - lengths[index]);
+			next =
+				lengths[index] + Math.min(1, Math.max(0, progress)) * (lengths[index + 1] - lengths[index]);
 		}
 
 		aim(next);
@@ -258,7 +259,8 @@
 	}
 
 	function select(index: number, event: MouseEvent) {
-		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+			return;
 		const el = document.getElementById(items[index].id);
 		if (!el) return;
 		event.preventDefault();
@@ -334,12 +336,7 @@
 
 			<ul class="rail-list" bind:this={listEl}>
 				{#if geometry}
-					<svg
-						class="rail"
-						width={geometry.width}
-						height={geometry.height}
-						aria-hidden="true"
-					>
+					<svg class="rail" width={geometry.width} height={geometry.height} aria-hidden="true">
 						<linearGradient
 							id="{maskId}-fade"
 							gradientUnits="userSpaceOnUse"

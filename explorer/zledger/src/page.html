@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>zledger, step by step | Mann Lohchab</title>
+		<meta
+			name="description"
+			content="Step through a real exchange engine written in Zig: locks, price-time matching, settlement, the write-ahead log and crash recovery, running live in your browser."
+		/>
+		<meta property="og:title" content="zledger, step by step" />
+		<meta property="og:image" content="https://mann.expert/projects/zledger-preview.jpg" />
+		<meta name="theme-color" content="#000000" />
+		<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500&family=Space+Mono&display=swap"
+		/>
+		<style>
+			/*CSS*/
+		</style>
+	</head>
+	<body>
+		<main id="app">
+			<section id="stage" aria-label="3D view of the engine">
+				<canvas
+					id="gl"
+					tabindex="0"
+					aria-label="Drag to orbit, scroll to zoom, click a block to inspect it"
+				></canvas>
+				<div id="labels" aria-hidden="true"></div>
+				<header>
+					<a class="home" href="/projects">&larr; mann.expert</a>
+					<h1>zledger</h1>
+					<p id="sub"></p>
+				</header>
+				<nav id="views" aria-label="Camera"></nav>
+				<div id="caption" aria-live="polite"><b></b><span></span></div>
+				<div id="card" hidden></div>
+			</section>
+			<aside id="side" aria-label="Inspector"></aside>
+			<footer id="bar">
+				<div class="row">
+					<div class="transport">
+						<button id="prev" aria-label="Previous call">&#9664;&#xFE0E;</button>
+						<button id="play" aria-label="Play">Play</button>
+						<button id="next" aria-label="Next call">&#9654;&#xFE0E;</button>
+						<button id="speed" aria-label="Playback speed">1&times;</button>
+					</div>
+					<div id="chapters" role="group" aria-label="Jump to"></div>
+					<button id="compose" aria-expanded="false">Place an order</button>
+				</div>
+				<div id="tape" role="listbox" aria-label="Calls into the engine" tabindex="0"></div>
+			</footer>
+			<form id="ticket" hidden>
+				<div class="thead">
+					<strong>Place an order</strong
+					><button type="button" id="closeTicket" aria-label="Close">&times;</button>
+				</div>
+				<p>
+					This calls <code>zledger_place_order</code> in the engine running on this page, starting
+					from the state after the current call.
+				</p>
+				<label
+					>Trader
+					<select name="user"></select
+				></label>
+				<div class="sides" role="radiogroup" aria-label="Side">
+					<label><input type="radio" name="side" value="0" checked /><span>Buy</span></label>
+					<label><input type="radio" name="side" value="1" /><span>Sell</span></label>
+				</div>
+				<label
+					>Limit price <output id="pxOut"></output
+					><input type="range" name="px" min="-8" max="8" step="1" value="3"
+				/></label>
+				<label
+					>Amount <output id="qtyOut"></output
+					><input type="range" name="qty" min="0.05" max="3" step="0.05" value="0.8"
+				/></label>
+				<p id="funds"></p>
+				<button class="go">Send to engine</button>
+			</form>
+		</main>
+		<noscript>This page needs JavaScript and WebAssembly.</noscript>
+		<script>
+			/*THREE*/
+		</script>
+		<script>
+			/*APP*/
+		</script>
+	</body>
+</html>

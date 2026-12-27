@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ProjectStack from '$lib/components/ProjectStack.svelte';
 	import folder from '$lib/assets/icons/folder.svg';
 
 	const modules = import.meta.glob('$lib/projects/*.{md,mdx}', { eager: true });
@@ -12,38 +13,6 @@
 			};
 		})
 		.sort((a, b) => a.metadata.order - b.metadata.order);
-
-	const iconMap: Record<string, string> = {
-		'Node.js': 'nodedotjs',
-		React: 'react',
-		Express: 'express',
-		MongoDB: 'mongodb',
-		Python: 'python',
-		'scikit-learn': 'scikitlearn',
-		Pandas: 'pandas',
-		Svelte: 'svelte',
-		CSS: 'css3',
-		Nginx: 'nginx',
-		PostgreSQL: 'postgresql',
-		C: 'c',
-		Linux: 'linux',
-		TypeScript: 'typescript',
-		Bun: 'bun',
-		Rust: 'rust',
-		Zig: 'zig',
-		PyTorch: 'pytorch',
-		Docker: 'docker',
-		Deno: 'deno',
-		Candle: 'huggingface'
-	};
-
-	/** Near-black marks that disappear on the dark background. */
-	const darkMarks = new Set(['Deno']);
-
-	function getIconUrl(tech: string) {
-		const iconName = iconMap[tech];
-		return iconName ? `https://cdn.simpleicons.org/${iconName}` : null;
-	}
 </script>
 
 <svelte:head>
@@ -66,22 +35,7 @@
 				<div class="project-meta">
 					<span class="project-year">{project.metadata.year}</span>
 					{#if project.metadata.stack}
-						<div class="project-stack">
-							{#each project.metadata.stack as tech}
-								<span class="tech-dot">
-									{#if getIconUrl(tech)}
-										<img
-											src={getIconUrl(tech)}
-											class="tech-icon"
-											class:invert-dark={darkMarks.has(tech)}
-											alt={tech}
-											loading="lazy"
-										/>
-									{/if}
-									{tech}
-								</span>
-							{/each}
-						</div>
+						<ProjectStack stack={project.metadata.stack} />
 					{/if}
 				</div>
 
@@ -242,37 +196,6 @@
 		font-style: italic;
 		color: var(--text-muted);
 		font-size: 1.2rem;
-	}
-
-	.project-stack {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.tech-dot {
-		font-size: 0.9rem;
-		color: var(--text-muted);
-		display: flex;
-		align-items: center;
-		gap: 10px;
-	}
-
-	.tech-icon {
-		width: 14px;
-		height: 14px;
-	}
-
-	:global(.dark) .tech-icon.invert-dark {
-		filter: invert(1);
-	}
-
-	.tech-dot::before {
-		content: '';
-		width: 4px;
-		height: 4px;
-		background-color: var(--border);
-		border-radius: 50%;
 	}
 
 	.project-content {
@@ -450,22 +373,9 @@
 		}
 
 		.project-meta {
-			flex-direction: row;
-			justify-content: space-between;
-			align-items: flex-start;
 			border-bottom: 1px solid var(--border);
 			padding-bottom: 1rem;
-			gap: 1rem;
-		}
-
-		.project-stack {
-			flex-direction: row;
-			flex-wrap: wrap;
-			justify-content: flex-end;
-		}
-
-		.tech-dot::before {
-			display: none;
+			gap: 0.75rem;
 		}
 
 		.project-description :global(.agent-log li) {

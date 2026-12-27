@@ -162,14 +162,86 @@
 	>
 		{#if title}<title>{title}</title>{/if}
 		<circle cx="10" cy="10" r="4" fill="currentColor" stroke-width="0" />
-		<line x1="10" y1="2" x2="10" y2="3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="15.657" y1="4.343" x2="14.596" y2="5.404" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="18" y1="10" x2="16.5" y2="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="15.657" y1="15.657" x2="14.596" y2="14.596" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="10" y1="18" x2="10" y2="16.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="4.343" y1="15.657" x2="5.404" y2="14.596" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="2" y1="10" x2="3.5" y2="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-		<line x1="4.343" y1="4.343" x2="5.404" y2="5.404" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+		<line
+			x1="10"
+			y1="2"
+			x2="10"
+			y2="3.5"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="15.657"
+			y1="4.343"
+			x2="14.596"
+			y2="5.404"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="18"
+			y1="10"
+			x2="16.5"
+			y2="10"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="15.657"
+			y1="15.657"
+			x2="14.596"
+			y2="14.596"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="10"
+			y1="18"
+			x2="10"
+			y2="16.5"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="4.343"
+			y1="15.657"
+			x2="5.404"
+			y2="14.596"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="2"
+			y1="10"
+			x2="3.5"
+			y2="10"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
+		<line
+			x1="4.343"
+			y1="4.343"
+			x2="5.404"
+			y2="5.404"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			stroke-width="2"
+		/>
 	</svg>
 {:else if name === 'chevron-down'}
 	<svg

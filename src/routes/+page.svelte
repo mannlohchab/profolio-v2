@@ -5,7 +5,6 @@
 	import pfpDark from '$lib/assets/image.webp';
 	import bannerLight from '$lib/assets/banners/banner-light.webp';
 	import bannerDark from '$lib/assets/banners/banner-dark.gif';
-	import verified from '$lib/assets/verified.png';
 	import sv_icon from '$lib/assets/favicon.svg';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import GitCal from '$lib/components/gitCal/GitCal.svelte';
@@ -14,6 +13,11 @@
 	import SocialHoverCard from '$lib/components/SocialHoverCard.svelte';
 	import ExperienceList from '$lib/components/ExperienceList.svelte';
 	import NucleoIcon from '$lib/components/NucleoIcon.svelte';
+	import OrientalLogo from '$lib/components/OrientalLogo.svelte';
+	import ProjectStack from '$lib/components/ProjectStack.svelte';
+	import Codeforces from '$lib/components/Codeforces.svelte';
+	import Dither from '$lib/components/Dither.svelte';
+	import { stack } from '$lib/stack';
 	import Player from '$lib/components/Player/player.svelte';
 
 	const modules = import.meta.glob('$lib/projects/*.{md,mdx}', { eager: true });
@@ -50,72 +54,6 @@
 		[3, 2]
 	];
 
-	/**
-	 * Stack icons — local branded SVGs under /static/icons (Simple Icons colors + customs).
-	 * `invertDark` only for near-black marks that need a light version in dark mode.
-	 * @type {{ name: string, src: string, branded?: boolean, invertDark?: boolean }[]}
-	 */
-	const skills = [
-		{ name: 'TypeScript', src: '/icons/typescript.svg', branded: true },
-		{ name: 'JavaScript', src: '/icons/javascript.svg', branded: true },
-		{ name: 'Python', src: '/icons/python.svg', branded: true },
-		{ name: 'Rust', src: '/icons/rust.svg', branded: true, invertDark: true },
-		{ name: 'Zig', src: '/icons/zig.svg', branded: true },
-		{ name: 'Java', src: '/icons/java.svg', branded: true, invertDark: true },
-		{ name: 'Bash', src: '/icons/bash.svg', branded: true },
-		{ name: 'React', src: '/icons/react.svg', branded: true },
-		{ name: 'Svelte', src: '/icons/svelte.svg', branded: true },
-		{ name: 'TanStack', src: '/icons/tanstack.svg', branded: true },
-		{ name: 'Node.js', src: '/icons/nodejs.svg', branded: true },
-		{ name: 'Bun', src: '/icons/bun.svg', branded: true, invertDark: true },
-		{ name: 'pnpm', src: '/icons/pnpm.svg', branded: true },
-		{ name: 'Yarn', src: '/icons/yarn.svg', branded: true },
-		{ name: 'Hono', src: '/icons/hono.svg', branded: true },
-		{ name: 'Express', src: '/icons/express.svg', branded: true, invertDark: true },
-		{ name: 'Axum', src: '/icons/axum.svg', branded: true },
-		{ name: 'Flask', src: '/icons/flask.svg', branded: true, invertDark: true },
-		{ name: 'FastAPI', src: '/icons/fastapi.svg', branded: true },
-		{ name: 'NumPy', src: '/icons/numpy.svg', branded: true },
-		{ name: 'PyTorch', src: '/icons/pytorch.svg', branded: true },
-		{ name: 'Candle', src: '/icons/candle.svg', branded: true },
-		{ name: 'PostgreSQL', src: '/icons/postgresql.svg', branded: true },
-		{ name: 'MySQL', src: '/icons/mysql.svg', branded: true },
-		{ name: 'SQLite', src: '/icons/sqlite.svg', branded: true },
-		{ name: 'Turso', src: '/icons/turso.svg', branded: true },
-		{ name: 'Supabase', src: '/icons/supabase.svg', branded: true },
-		{ name: 'Convex', src: '/icons/convex.svg', branded: true },
-		{ name: 'Appwrite', src: '/icons/appwrite.svg', branded: true },
-		{ name: 'MongoDB', src: '/icons/mongodb.svg', branded: true },
-		{ name: 'Redis', src: '/icons/redis.svg', branded: true },
-		{ name: 'Docker', src: '/icons/docker.svg', branded: true },
-		{ name: 'Kubernetes', src: '/icons/kubernetes.svg', branded: true },
-		{ name: 'NGINX', src: '/icons/nginx.svg', branded: true },
-		{ name: 'Traefik', src: '/icons/traefik.svg', branded: true },
-		{ name: 'Firecracker', src: '/icons/firecracker.svg', branded: true },
-		{ name: 'QEMU', src: '/icons/qemu.svg', branded: true },
-		{ name: 'GitHub', src: '/icons/github.svg', branded: true, invertDark: true },
-		{ name: 'AWS', src: '/icons/aws.svg', branded: true },
-		{ name: 'Cloudflare', src: '/icons/cloudflare.svg', branded: true }
-	];
-
-	/** @param {{ name: string, src: string }} skill */
-	function skillIconUrl(skill) {
-		return skill.src;
-	}
-
-	/** Swap a missing CDN icon for a letter mark so the chip never looks empty. */
-	/** @param {Event & { currentTarget: HTMLImageElement }} event */
-	function onSkillIconError(event) {
-		const img = event.currentTarget;
-		if (img.dataset.failed === '1') return;
-		img.dataset.failed = '1';
-		const mark = document.createElement('span');
-		mark.className = 'skill-chip-fallback';
-		mark.textContent = (img.dataset.fallback || '?').slice(0, 1).toUpperCase();
-		mark.setAttribute('aria-hidden', 'true');
-		img.replaceWith(mark);
-	}
-
 	const personJsonLd = JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'Person',
@@ -124,8 +62,9 @@
 		description: 'Software Engineer · Full Stack Developer',
 		sameAs: [
 			'https://github.com/mannlohchab',
+			'https://codeforces.com/profile/mannlohchab',
 			'https://linkedin.com/in/mann-lohchab-4bb336364',
-			'https://x.com/manns_dream'
+			'https://x.com/quietttmann'
 		]
 	}).replace(/</g, '\\u003c');
 
@@ -150,11 +89,11 @@
 		{
 			name: 'X',
 			icon: /** @type {'x'} */ ('x'),
-			href: 'https://x.com/manns_dream',
+			href: 'https://x.com/quietttmann',
 			hover: {
 				name: 'Mann Lohchab',
-				handle: '@manns_dream',
-				avatar: 'https://unavatar.io/twitter/manns_dream',
+				handle: '@quietttmann',
+				avatar: 'https://unavatar.io/twitter/quietttmann',
 				bio: 'Software Engineer · Full Stack Developer',
 				location: 'India',
 				layout: /** @type {'banner'} */ ('banner'),
@@ -218,7 +157,7 @@
 	<div class="banner-cell">
 		<img src={bannerLight} alt="" class="banner-img banner-light" loading="eager" />
 		<img src={bannerDark} alt="" class="banner-img banner-dark" loading="eager" />
-		<div class="banner-fade-bottom"></div>
+		<div class="banner-dither"><Dither variant="dissolve" pitch={4} /></div>
 		<div class="banner-fade-left"></div>
 		<div class="banner-fade-right"></div>
 	</div>
@@ -238,13 +177,10 @@
 					</div>
 				</div>
 				<div class="identity-text">
-					<h1 class="name-line">
-						<span class="Name">mann lohchab.</span>
-						<span class="verified-tooltip-wrapper">
-							<img src={verified} alt="verified" class="tick" />
-							<span class="verified-tooltip">Not verified</span>
-						</span>
-					</h1>
+					<div class="name-line">
+						<h1 class="Name">mann lohchab.</h1>
+						<OrientalLogo />
+					</div>
 					<p class="role">Software Engineer · Full Stack Developer</p>
 					<p class="location-line">
 						<NucleoIcon name="pin" size={13} class="location-pin" />
@@ -270,8 +206,6 @@
 
 	<!-- Flowing content -->
 	<div class="content">
-		<p class="thought-line">"Crafting elegant software & digital experiences."</p>
-
 		<div class="about">
 			<p class="intro-text">
 				<span class="intro-lead">Hi there!</span> I'm <span class="highlight">Mann</span>, a Full
@@ -285,13 +219,20 @@
 				Recently, I've been expanding my systems programming and data engineering skills with
 				<span class="skill-badge">Rust</span>, <span class="skill-badge">Python</span>, and
 				<span class="skill-badge">PostgreSQL</span>. Enthusiastic about
-				<span class="skill-badge">Zig</span>.
+				<span class="skill-badge">Zig</span>. I've also completed
+				<span class="skill-badge">Linux From Scratch</span>, building a Linux system from source.
 			</p>
 		</div>
 
 		<div class="cta-row">
-			<a href="mailto:mannworks.dev@gmail.com" class="pill primary">Send an email</a>
-			<a href="/projects" class="pill">View work</a>
+			<a href="mailto:mannworks.dev@gmail.com" class="cta solid">
+				<NucleoIcon name="envelope" size={15} />
+				Send an email
+			</a>
+			<a href="/projects" class="cta">
+				View work
+				<span class="cta-arrow" aria-hidden="true">→</span>
+			</a>
 		</div>
 
 		<div class="song-row">
@@ -358,6 +299,18 @@
 			</div>
 		</section>
 
+		<!-- Codeforces -->
+		<section id="codeforces" class="section">
+			<div class="section-head">
+				<BlueprintLine />
+				<h2 class="section-title">codeforces.</h2>
+				<BlueprintLine className="bottom" />
+				<span class="dot left" aria-hidden="true"></span>
+				<span class="dot right" aria-hidden="true"></span>
+			</div>
+			<Codeforces handle="mannlohchab" />
+		</section>
+
 		<!-- Experience -->
 		<section id="experience" class="section">
 			<div class="section-head">
@@ -410,7 +363,7 @@
 							<h3 class="project-title">{project.metadata.title}</h3>
 						</div>
 						{#if project.metadata.stack}
-							<p class="project-meta">{project.metadata.stack.join(' · ')}</p>
+							<ProjectStack stack={project.metadata.stack} />
 						{/if}
 						<p class="project-year">{project.metadata.year}</p>
 						{#if project.metadata.drift}
@@ -446,26 +399,14 @@
 				<span class="dot left" aria-hidden="true"></span>
 				<span class="dot right" aria-hidden="true"></span>
 			</div>
-			<div class="skills-grid">
-				{#each skills as skill}
-					<span class="skill-chip">
-						<img
-							src={skillIconUrl(skill)}
-							alt=""
-							class="skill-chip-icon"
-							class:branded={!!skill.branded}
-							class:invert-dark={!!skill.invertDark}
-							width="15"
-							height="15"
-							loading="lazy"
-							decoding="async"
-							data-fallback={skill.name}
-							onerror={onSkillIconError}
-						/>
-						<span>{skill.name}</span>
-					</span>
+			<dl class="stack-text">
+				{#each stack as group (group.id)}
+					<div class="stack-row">
+						<dt>{group.name}</dt>
+						<dd>{group.skills.map((skill) => skill.name).join(', ')}</dd>
+					</div>
 				{/each}
-			</div>
+			</dl>
 		</section>
 
 		<!-- Blogs -->
@@ -678,7 +619,7 @@
 		display: block;
 	}
 
-	.banner-fade-bottom,
+	.banner-dither,
 	.banner-fade-left,
 	.banner-fade-right {
 		position: absolute;
@@ -686,14 +627,9 @@
 		z-index: 2;
 	}
 
-	.banner-fade-bottom {
+	.banner-dither {
 		inset: auto 0 0 0;
-		height: 2.5rem;
-		background: linear-gradient(
-			to top,
-			color-mix(in srgb, var(--bg) 90%, transparent),
-			transparent
-		);
+		height: 60px;
 	}
 
 	.banner-fade-left,
@@ -801,49 +737,18 @@
 	}
 
 	.Name {
-		position: relative;
-		display: inline-block;
+		margin: 0;
 		font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
 		font-style: italic;
 		font-size: clamp(1.4rem, 3vw, 2rem);
 		font-weight: 500;
-		color: #000000;
+		color: var(--text);
 		letter-spacing: -0.02em;
-		padding: 0 8px;
-		z-index: 1;
+		padding: 0 0 0 8px;
+		white-space: nowrap;
 		line-height: 1.15;
 	}
 
-	.Name::before {
-		content: '';
-		position: absolute;
-		top: 10%;
-		left: 0;
-		width: 100%;
-		height: 80%;
-		background: #fed7aa;
-		z-index: -1;
-		border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-		transform: rotate(-1.5deg);
-	}
-
-	:global(.dark) .Name {
-		color: #000000;
-	}
-
-	.tick {
-		width: 18px;
-		height: 18px;
-	}
-
-	.verified-tooltip-wrapper {
-		position: relative;
-		display: flex;
-		align-items: center;
-		cursor: help;
-	}
-
-	.verified-tooltip,
 	.svelte-tooltip {
 		position: absolute;
 		bottom: 130%;
@@ -864,13 +769,11 @@
 		font-style: normal;
 	}
 
-	:global(.dark) .verified-tooltip,
 	:global(.dark) .svelte-tooltip {
 		background: rgba(255, 255, 255, 0.9);
 		color: #000;
 	}
 
-	.verified-tooltip-wrapper:hover .verified-tooltip,
 	.svelte-tooltip-wrapper:hover .svelte-tooltip {
 		opacity: 1;
 	}
@@ -979,44 +882,6 @@
 		min-height: 100vh;
 	}
 
-	.thought-line {
-		position: relative;
-		margin: 1.1rem 0 0 2px;
-		display: inline-block;
-		align-self: flex-start;
-		width: fit-content;
-		max-width: 100%;
-		font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
-		font-style: italic;
-		font-size: 1.05rem;
-		color: #000000;
-		background: #ede9fe;
-		padding: 4px 10px;
-		z-index: 1;
-	}
-
-	.thought-line::before {
-		content: '';
-		position: absolute;
-		top: 12%;
-		left: 4%;
-		width: 92%;
-		height: 76%;
-		background: #ffb6c1;
-		z-index: -1;
-		border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-		transform: rotate(-1.5deg);
-	}
-
-	:global(.dark) .thought-line {
-		color: #000000;
-		background: rgba(88, 28, 135, 0.55);
-	}
-
-	:global(.dark) .thought-line::before {
-		background: #ffb6c1;
-	}
-
 	.about {
 		margin: 1.25rem 0 0;
 		color: var(--text-muted);
@@ -1037,6 +902,31 @@
 	.highlight {
 		color: var(--text);
 		font-weight: 500;
+	}
+
+	.stack-text {
+		display: grid;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 1.25rem 0 0.25rem;
+		font-size: 14px;
+		line-height: 1.7;
+	}
+
+	.stack-row {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		gap: 0.75rem;
+	}
+
+	.stack-row dt {
+		font-weight: 600;
+		color: var(--text);
+	}
+
+	.stack-row dd {
+		margin: 0;
+		color: var(--text-muted);
 	}
 
 	.skill-badge {
@@ -1083,6 +973,62 @@
 		color: var(--text);
 	}
 
+	.cta-row {
+		gap: 0.65rem;
+		margin-top: 1.25rem;
+	}
+
+	.cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		height: 2.4rem;
+		padding: 0 1.15rem;
+		border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+		border-radius: 999px;
+		color: var(--text);
+		font-size: 0.84rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		text-decoration: none;
+		transition:
+			transform 0.2s ease,
+			border-color 0.2s ease,
+			box-shadow 0.2s ease,
+			background 0.2s ease;
+	}
+
+	.cta:hover,
+	.cta:focus-visible {
+		transform: translateY(-1px);
+		border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+		background: color-mix(in srgb, var(--accent) 8%, transparent);
+	}
+
+	.cta.solid {
+		border-color: var(--text);
+		background: var(--text);
+		color: var(--bg);
+	}
+
+	.cta.solid:hover,
+	.cta.solid:focus-visible {
+		box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 35%, transparent);
+	}
+
+	.cta-arrow {
+		color: var(--text-muted);
+		transition:
+			transform 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.cta:hover .cta-arrow,
+	.cta:focus-visible .cta-arrow {
+		transform: translateX(3px);
+		color: var(--accent);
+	}
+
 	.pill {
 		display: inline-flex;
 		align-items: center;
@@ -1104,11 +1050,6 @@
 	.pill:hover {
 		color: var(--text);
 		background: color-mix(in srgb, var(--card-bg) 70%, var(--text) 4%);
-	}
-
-	.pill.primary {
-		color: var(--text);
-		border-color: color-mix(in srgb, var(--border) 80%, var(--text) 20%);
 	}
 
 	.pill-icon {
@@ -1198,6 +1139,9 @@
 	}
 
 	.project-card {
+		/* The card is black in both themes, so its words and marks use the dark colours. */
+		--text: #f4f4f5;
+		--text-muted: #a1a1aa;
 		position: relative;
 		overflow: hidden;
 		display: flex;
@@ -1318,7 +1262,6 @@
 		color: #fafafa;
 	}
 
-	.project-meta,
 	.project-year {
 		margin: 0;
 		font-size: 0.8rem;
@@ -1328,68 +1271,6 @@
 	.gitcal-wrap {
 		padding: 0.35rem 0 0.5rem;
 		overflow: visible;
-	}
-
-	.skills-grid {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		padding: 1.25rem 0 0.25rem;
-	}
-
-	.skill-chip {
-		flex-grow: 1;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.4rem;
-		padding: 0.4rem 0.75rem;
-		border-radius: 6px;
-		border: 1px solid var(--blueprint-line);
-		background: var(--card-bg);
-		font-size: 13px;
-		font-weight: 500;
-		color: var(--text-muted);
-		min-width: 0;
-	}
-
-	.skill-chip-icon {
-		width: 15px;
-		height: 15px;
-		flex-shrink: 0;
-		object-fit: contain;
-		display: block;
-		opacity: 0.85;
-	}
-
-	:global(.dark) .skill-chip-icon:not(.branded) {
-		filter: invert(1);
-		opacity: 0.9;
-	}
-
-	:global(.dark) .skill-chip-icon.invert-dark {
-		filter: invert(1);
-		opacity: 0.95;
-	}
-
-	.skill-chip-icon.branded {
-		width: 16px;
-		height: 16px;
-	}
-
-	.skill-chip :global(.skill-chip-fallback) {
-		width: 15px;
-		height: 15px;
-		flex-shrink: 0;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 10px;
-		font-weight: 700;
-		line-height: 1;
-		color: var(--text);
-		border: 1px solid var(--border);
-		border-radius: 3px;
 	}
 
 	.list {

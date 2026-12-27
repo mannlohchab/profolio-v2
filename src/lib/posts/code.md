@@ -37,3 +37,4 @@ pub fn main() void {
     std.debug.print("{s}\n", .{message});
     std.debug.print("{}\n", .{number});
 }
+```

@@ -9,12 +9,20 @@ export type PostMeta = {
 	date: string;
 	cover?: string;
 	author?: string;
+	/** Rough reading time. */
+	minutes: number;
 };
 
 export type LoadedPost = PostMeta & {
 	content: string;
 	headings: { id: string; text: string }[];
 };
+
+/** At 220 words a minute, leaving out the frontmatter and the code. */
+function readingMinutes(markdown: string) {
+	const prose = markdown.replace(/^---[\s\S]*?\n---/, '').replace(/```[\s\S]*?```/g, '');
+	return Math.max(1, Math.round(prose.split(/\s+/).filter(Boolean).length / 220));
+}
 
 function slugify(text: string) {
 	return text
@@ -63,13 +71,17 @@ async function loadLocalRawPosts() {
 	return posts;
 }
 
+/** GitHub allows few requests without a token, so what it last answered is kept for a while. */
+let kept: { at: number; posts: { slug: string; raw: string }[] } | undefined;
+
 async function loadGithubRawPosts() {
+	if (kept && Date.now() - kept.at < 5 * 60_000) return kept.posts;
 	try {
 		const res = await fetch('https://api.github.com/repos/mannlohchab/blogs/contents/');
 		if (!res.ok) return [] as { slug: string; raw: string }[];
 		const files = (await res.json()) as { name: string; download_url: string; type: string }[];
 		const mdFiles = files.filter((f) => f.type === 'file' && f.name.endsWith('.md'));
-		return await Promise.all(
+		const posts = await Promise.all(
 			mdFiles.map(async (file) => {
 				const contentRes = await fetch(file.download_url);
 				return {
@@ -78,6 +90,8 @@ async function loadGithubRawPosts() {
 				};
 			})
 		);
+		kept = { at: Date.now(), posts };
+		return posts;
 	} catch {
 		return [] as { slug: string; raw: string }[];
 	}
@@ -98,7 +112,11 @@ export async function listPosts(): Promise<PostMeta[]> {
 		// Local scratch posts can opt out with draft: true / published: false
 		if (fm.draft === true || fm.published === false) continue;
 		// Local files without published flag that look like old experiments
-		if (local.some((p) => p.slug === slug) && fm.published !== true && !remote.some((p) => p.slug === slug)) {
+		if (
+			local.some((p) => p.slug === slug) &&
+			fm.published !== true &&
+			!remote.some((p) => p.slug === slug)
+		) {
 			if (!fm.title || !fm.date) continue;
 			if (fm.published !== true) continue;
 		}
@@ -108,7 +126,8 @@ export async function listPosts(): Promise<PostMeta[]> {
 			description: fm.description || '',
 			date: fm.date || new Date().toISOString(),
 			cover: fm.cover,
-			author: fm.author
+			author: fm.author,
+			minutes: readingMinutes(raw)
 		});
 	}
 
@@ -138,6 +157,7 @@ export async function getPost(
 		date: fm.date || new Date().toISOString(),
 		cover: fm.cover,
 		author: fm.author || 'Mann Lohchab',
+		minutes: readingMinutes(raw),
 		content: injectHeadingIds(html, headings),
 		headings
 	};

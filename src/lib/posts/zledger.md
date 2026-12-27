@@ -1,9 +1,9 @@
 ---
-title: "zledger — an exchange engine in Zig that Node can call"
-description: "Building a price-time matching engine, fixed-point ledger, and Node-API bridge without giving up systems performance."
-date: "2026-05-31"
-cover: "/blog/zledger-hero.jpg"
-author: "Mann Lohchab"
+title: 'zledger — an exchange engine in Zig that Node can call'
+description: 'Building a price-time matching engine, fixed-point ledger, and Node-API bridge without giving up systems performance.'
+date: '2026-05-31'
+cover: '/blog/zledger-hero.jpg'
+author: 'Mann Lohchab'
 published: true
 ---
 
@@ -79,12 +79,12 @@ I care about the Zig core, not HTTP fluff. These numbers are **in-process**, sin
 
 Setup: 50,000 iterations (20,000 for resting inserts), warmup first, quantity `0.001` BTC, price `50,000` USDT, scale `1e8`.
 
-| Operation | p50 | p99 | Throughput |
-| --- | --- | --- | --- |
-| Resting limit insert (no cross) | 48 ns | 1.2 µs | ~13.4M ops/s |
-| Aggressor match (1 fill) | 26.3 µs | 35.8 µs | ~35k matches/s |
-| Sweep 5 price levels | 16.2 µs | 20.2 µs | ~58k sweeps/s |
-| Ledger lock + unlock | 44 ns | 53 ns | ~22.3M pairs/s |
+| Operation                       | p50     | p99     | Throughput     |
+| ------------------------------- | ------- | ------- | -------------- |
+| Resting limit insert (no cross) | 48 ns   | 1.2 µs  | ~13.4M ops/s   |
+| Aggressor match (1 fill)        | 26.3 µs | 35.8 µs | ~35k matches/s |
+| Sweep 5 price levels            | 16.2 µs | 20.2 µs | ~58k sweeps/s  |
+| Ledger lock + unlock            | 44 ns   | 53 ns   | ~22.3M pairs/s |
 
 A few honest takeaways:
 
@@ -107,7 +107,7 @@ Match slices returned to NAPI have a clear free responsibility. Zig’s `errdefe
 JavaScript is excellent at wiring. Zig is excellent at tight loops and exact math. Let each one do its job.
 
 **4. A matching engine is a teaching tool.**  
-Writing comments that explain *why* a field is `extern` or why market orders never rest taught me more than the code alone.
+Writing comments that explain _why_ a field is `extern` or why market orders never rest taught me more than the code alone.
 
 **5. Measure the core, not the socket.**  
 HTTP latency numbers hide the engine. In-process benches made it obvious that allocation on the match path mattered more than the FIFO walk.

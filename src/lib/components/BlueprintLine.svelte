@@ -3,10 +3,7 @@
 	export let className = '';
 </script>
 
-<div
-	class="blueprint-line {direction} {className}"
-	aria-hidden="true"
-></div>
+<div class="blueprint-line {direction} {className}" aria-hidden="true"></div>
 
 <style>
 	.blueprint-line {

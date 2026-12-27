@@ -162,7 +162,10 @@
 			};
 			if (json.error) throw new Error(json.error);
 
-			const built = buildWeeks(Array.isArray(json.contributions) ? json.contributions : [], monthCount);
+			const built = buildWeeks(
+				Array.isArray(json.contributions) ? json.contributions : [],
+				monthCount
+			);
 			weeks = built.nextWeeks;
 			total = built.nextTotal;
 		} catch (err) {

@@ -1,7 +1,7 @@
 ---
-title: "My Second Blog"
-description: "Why I use Svelte rather than using React"
-date: "2026-01-28"
+title: 'My Second Blog'
+description: 'Why I use Svelte rather than using React'
+date: '2026-01-28'
 layout: blog
 ---
 

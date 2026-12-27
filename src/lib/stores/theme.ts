@@ -2,7 +2,9 @@ import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
 
 const defaultValue = 'dark';
-const initialValue = browser ? window.localStorage.getItem('theme') ?? defaultValue : defaultValue;
+const initialValue = browser
+	? (window.localStorage.getItem('theme') ?? defaultValue)
+	: defaultValue;
 
 export const theme = writable<string>(initialValue);
 

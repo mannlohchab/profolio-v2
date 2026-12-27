@@ -10,10 +10,10 @@ Icons come from [Nucleo](https://nucleoapp.com/) (Social Media, Micro Bold, Shar
 
 `mann.expert` and `www.mann.expert` are attached on Heroku with ACM TLS.
 
-| Host | DNS type | Target |
-| --- | --- | --- |
-| `mann.expert` | ALIAS / ANAME | `aquatic-cardinal-pynl994cjwe2m7bb2mw4vkdg.herokudns.com` |
-| `www.mann.expert` | CNAME | `spherical-possum-3yyebclt0ihz5punv6inf3wt.herokudns.com` |
+| Host              | DNS type      | Target                                                    |
+| ----------------- | ------------- | --------------------------------------------------------- |
+| `mann.expert`     | ALIAS / ANAME | `aquatic-cardinal-pynl994cjwe2m7bb2mw4vkdg.herokudns.com` |
+| `www.mann.expert` | CNAME         | `spherical-possum-3yyebclt0ihz5punv6inf3wt.herokudns.com` |
 
 ## Run locally
 
@@ -44,13 +44,13 @@ Without these vars the site runs normally and sends no analytics.
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Dev server |
-| `npm run build` | Production build |
+| Command           | Purpose                  |
+| ----------------- | ------------------------ |
+| `npm run dev`     | Dev server               |
+| `npm run build`   | Production build         |
 | `npm run preview` | Preview production build |
-| `npm run check` | Typecheck |
-| `npm test` | Unit tests |
+| `npm run check`   | Typecheck                |
+| `npm test`        | Unit tests               |
 
 ## Deployed app
 

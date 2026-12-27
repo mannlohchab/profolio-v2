@@ -1,12 +1,25 @@
 <script lang="ts">
-	export let data: {
-		posts: {
-			slug: string;
-			title: string;
-			description: string;
-			date: string;
-		}[];
+	import BlogFrame from '$lib/components/blog/BlogFrame.svelte';
+	import Dither from '$lib/components/Dither.svelte';
+
+	type Post = {
+		slug: string;
+		title: string;
+		description: string;
+		date: string;
+		day: string;
+		year: number;
+		minutes: number;
 	};
+
+	export let data: { posts: Post[] };
+
+	// The newest post leads; the rest are listed under the year they were written.
+	$: [latest, ...older] = data.posts;
+	$: years = [...new Set(older.map((post) => post.year))].map((year) => ({
+		year,
+		posts: older.filter((post) => post.year === year)
+	}));
 </script>
 
 <svelte:head>
@@ -14,174 +27,235 @@
 	<meta name="description" content="Blog posts about development and tech" />
 </svelte:head>
 
-<section class="fade-in-up">
-	<div class="page-header">
-		<a href="/" class="back-link">← Back to Home</a>
-		<h1 class="page-title">blogs.</h1>
-		<p class="subtitle">I write about tech and my experiences. I am not a professional writer, so if you spot any inaccuracies, please feel free to reach out.</p>
+<BlogFrame>
+	<div class="bar">
+		<a href="/">← home</a>
+		<span>{data.posts.length} {data.posts.length === 1 ? 'post' : 'posts'}</span>
 	</div>
 
-	<div class="list-layout">
-		{#each data.posts as post (post.slug)}
-			<a href={`/blogs/${post.slug}`} class="list-item blog-link">
-				<div class="list-left">
-					<h4 class="item-title">{post.title}</h4>
-					<p class="item-subtitle">{post.description}</p>
-				</div>
-				<div class="list-right">
-					<span class="item-date">{post.date}</span>
-					<span class="read-more">Read more →</span>
-				</div>
-			</a>
-		{/each}
-	</div>
-</section>
+	<header>
+		<h1>blogs.</h1>
+		<p>
+			I write about tech and my experiences. I am not a professional writer, so if you spot any
+			inaccuracies, please feel free to reach out.
+		</p>
+	</header>
+
+	{#if latest}
+		<a class="latest" href={`/blogs/${latest.slug}`}>
+			<span class="art" aria-hidden="true"><Dither pitch={4} middle={0.35} sides={0.5} /></span>
+			<span class="meta">Latest · {latest.date} · {latest.minutes} min read</span>
+			<h2>{latest.title}</h2>
+			<p>{latest.description}</p>
+			<span class="go">Read the post <span aria-hidden="true">→</span></span>
+		</a>
+	{:else}
+		<p class="empty">No posts yet.</p>
+	{/if}
+
+	{#each years as group (group.year)}
+		<section>
+			<h3>{group.year}</h3>
+			<ul>
+				{#each group.posts as post (post.slug)}
+					<li>
+						<a href={`/blogs/${post.slug}`}>
+							<time>{post.day}</time>
+							<span class="words">
+								<span class="title">{post.title}</span>
+								<span class="about">{post.description}</span>
+							</span>
+							<span class="length">{post.minutes} min</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
+</BlogFrame>
 
 <style>
-	section {
-		padding: 4rem 1rem;
-		max-width: 760px;
-		margin: 0 auto;
-	}
-
-	.fade-in-up {
-		animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-	}
-
-	@keyframes fadeInUp {
-		from {
-			opacity: 0;
-			transform: translateY(20px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	.page-header {
-		margin-bottom: 4rem;
-	}
-
-	.back-link {
-		display: inline-block;
-		margin-bottom: 2rem;
+	.bar,
+	.meta,
+	h3,
+	time,
+	.length {
+		font-family: 'Space Mono', monospace;
+		font-size: 0.72rem;
 		color: var(--text-muted);
-		text-decoration: none;
-		font-size: 0.95rem;
-		transition: color 0.2s ease, transform 0.2s ease;
 	}
 
-	.back-link:hover {
-		color: var(--text);
-		transform: translateX(-4px);
-	}
-
-	.page-title {
-		margin: 0 0 1rem;
-		font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
-		font-style: italic;
-		font-weight: 500;
-		font-size: 2rem;
-		color: var(--text);
-		letter-spacing: -0.02em;
-	}
-
-	.subtitle {
-		margin: 0;
-		color: var(--text-muted);
-		font-size: 1.1rem;
-		line-height: 1.6;
-	}
-
-	.list-layout {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.blog-link {
+	.bar {
 		display: flex;
 		justify-content: space-between;
-		align-items: flex-start;
-		gap: 2rem;
-		padding: 2rem 0;
-		border-bottom: 1px solid var(--border);
+		padding-bottom: 0.9rem;
+		border-bottom: 1px dashed var(--border);
+	}
+
+	a {
+		color: inherit;
 		text-decoration: none;
-		transition: all 0.3s ease;
 	}
 
-	.blog-link:first-child {
-		border-top: 1px solid var(--border);
+	.bar a:hover {
+		color: var(--text);
 	}
 
-	.list-left {
-		flex: 1;
+	header {
+		padding: 2.5rem 0 2rem;
 	}
 
-	.item-title {
-		margin: 0 0 8px;
-		font-size: 1.2rem;
+	h1 {
+		margin: 0 0 0.75rem;
+		font-family: 'Playfair Display', 'Georgia', serif;
+		font-style: italic;
+		font-weight: 500;
+		font-size: 2.75rem;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		color: var(--text);
+	}
+
+	header p,
+	.empty {
+		max-width: 32rem;
+		margin: 0;
+		color: var(--text-muted);
+		line-height: 1.7;
+	}
+
+	.latest {
+		position: relative;
+		display: grid;
+		gap: 0.6rem;
+		overflow: hidden;
+		padding: 1.5rem 1.5rem 1.4rem;
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.latest:hover,
+	.latest:focus-visible {
+		border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+		transform: translateY(-2px);
+	}
+
+	.latest > :not(.art) {
+		position: relative;
+	}
+
+	.art {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 55%;
+		opacity: 0.5;
+		mask-image: linear-gradient(to right, transparent, #000);
+	}
+
+	.latest h2 {
+		max-width: 28rem;
+		margin: 0;
+		font-family: 'Playfair Display', 'Georgia', serif;
 		font-weight: 600;
+		font-size: 1.6rem;
+		line-height: 1.25;
+		color: var(--text);
+	}
+
+	.latest p {
+		max-width: 28rem;
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.95rem;
+		line-height: 1.65;
+	}
+
+	.go {
+		margin-top: 0.4rem;
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--accent);
+	}
+
+	section {
+		margin-top: 2.5rem;
+	}
+
+	h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0 0 0.5rem;
+		font-weight: 400;
+	}
+
+	h3::after {
+		content: '';
+		flex: 1;
+		border-top: 1px dashed var(--border);
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li a {
+		display: grid;
+		grid-template-columns: 4.5rem 1fr auto;
+		gap: 1rem;
+		align-items: baseline;
+		margin-inline: -0.75rem;
+		padding: 0.9rem 0.75rem;
+		border-radius: 10px;
+		transition: background 0.2s ease;
+	}
+
+	li a:hover,
+	li a:focus-visible {
+		background: color-mix(in srgb, var(--text) 5%, transparent);
+	}
+
+	.words {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.title {
+		font-weight: 500;
+		line-height: 1.4;
 		color: var(--text);
 		transition: color 0.2s ease;
 	}
 
-	.item-subtitle {
-		margin: 0;
-		font-size: 1rem;
+	li a:hover .title {
+		color: var(--accent);
+	}
+
+	.about {
+		font-size: 0.85rem;
+		line-height: 1.55;
 		color: var(--text-muted);
-		line-height: 1.6;
-	}
-
-	.list-right {
-		text-align: right;
-		flex-shrink: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		gap: 8px;
-	}
-
-	.item-date {
-		font-size: 0.9rem;
-		color: var(--text-muted);
-	}
-
-	.read-more {
-		font-size: 0.9rem;
-		color: var(--text-muted);
-		opacity: 0;
-		transform: translateX(-10px);
-		transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.blog-link:hover .item-title {
-		color: var(--text-muted);
-	}
-
-	.blog-link:hover .read-more {
-		opacity: 1;
-		color: var(--text);
-		transform: translateX(0);
 	}
 
 	@media (max-width: 640px) {
-		.blog-link {
-			flex-direction: column;
-			gap: 12px;
-			padding: 1.5rem 0;
+		li a {
+			grid-template-columns: 1fr auto;
+			gap: 0.35rem 1rem;
 		}
 
-		.list-right {
-			align-items: flex-start;
-			flex-direction: row-reverse;
-			justify-content: space-between;
-			width: 100%;
+		.words {
+			grid-column: 1 / -1;
+			grid-row: 2;
 		}
 
-		.read-more {
-			opacity: 1;
-			transform: none;
+		.length {
+			grid-row: 1;
+			grid-column: 2;
 		}
 	}
 </style>

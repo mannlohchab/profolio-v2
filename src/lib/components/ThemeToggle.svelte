@@ -7,11 +7,7 @@
 	}
 </script>
 
-<button
-	onclick={toggleTheme}
-	class="theme-toggle"
-	aria-label="Toggle Theme"
->
+<button onclick={toggleTheme} class="theme-toggle" aria-label="Toggle Theme">
 	{#if $theme === 'dark'}
 		<NucleoIcon name="sun" size={20} />
 	{:else}
@@ -29,7 +25,9 @@
 		align-items: center;
 		justify-content: center;
 		padding: 8px;
-		transition: color 0.2s ease, transform 0.2s ease;
+		transition:
+			color 0.2s ease,
+			transform 0.2s ease;
 	}
 
 	.theme-toggle:hover {
