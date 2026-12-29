@@ -1,8 +1,7 @@
 <script>
 	export let data;
 
-	import pfpLight from '$lib/assets/image-light.webp';
-	import pfpDark from '$lib/assets/image.webp';
+	import pfp from '$lib/assets/sparkler.jpg';
 	import bannerLight from '$lib/assets/banners/banner-light.webp';
 	import bannerDark from '$lib/assets/banners/banner-dark.gif';
 	import sv_icon from '$lib/assets/favicon.svg';
@@ -111,8 +110,7 @@
 			hover: {
 				name: 'Mann Lohchab',
 				handle: 'in/mann-lohchab-4bb336364',
-				avatar: pfpLight,
-				avatarDark: pfpDark,
+				avatar: pfp,
 				bio: 'Full Stack web developer focused on UI design and robust systems.',
 				location: 'India',
 				layout: /** @type {'banner'} */ ('banner'),
@@ -168,8 +166,7 @@
 			<div class="identity">
 				<div class="avatar-frame">
 					<div class="avatar-inner">
-						<img src={pfpLight} alt="Mann Lohchab" class="avatar avatar-light" />
-						<img src={pfpDark} alt="Mann Lohchab" class="avatar avatar-dark" />
+						<img src={pfp} alt="Mann Lohchab" class="avatar" />
 					</div>
 					<div class="svelte-tooltip-wrapper">
 						<img src={sv_icon} alt="svelte-icon" class="svelte-icon" />
@@ -239,50 +236,41 @@
 			<Player />
 		</div>
 
-		<div class="social-block">
-			<h2 class="social-heading">
-				Here are my <span>socials</span>
-			</h2>
-			<div class="social-row">
-				{#each socials as social}
-					{#if social.hover}
-						<SocialHoverCard
-							name={social.hover.name}
-							handle={social.hover.handle}
-							avatar={social.hover.avatar}
-							avatarDark={social.hover.avatarDark ?? null}
-							bio={social.hover.bio}
-							location={social.hover.location}
-							layout={social.hover.layout}
-							bannerSrc={social.hover.bannerSrc ?? null}
-							stats={social.hover.stats}
-						>
-							{#if social.href}
-								<a
-									href={social.href}
-									class="pill pill-icon"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={social.name}
-								>
-									<NucleoIcon name={social.icon} size={16} />
-									<span>{social.name}</span>
-								</a>
-							{:else}
-								<span class="pill pill-icon is-static">
-									<NucleoIcon name={social.icon} size={16} />
-									<span>{social.name}</span>
-								</span>
-							{/if}
-						</SocialHoverCard>
-					{:else}
-						<a href={social.href} class="pill pill-icon" aria-label={social.name}>
-							<NucleoIcon name={social.icon} size={16} />
-							<span>{social.name}</span>
-						</a>
-					{/if}
-				{/each}
-			</div>
+		<div class="social-row" role="group" aria-label="Socials">
+			{#each socials as social}
+				{#if social.hover}
+					<SocialHoverCard
+						name={social.hover.name}
+						handle={social.hover.handle}
+						avatar={social.hover.avatar}
+						bio={social.hover.bio}
+						location={social.hover.location}
+						layout={social.hover.layout}
+						bannerSrc={social.hover.bannerSrc ?? null}
+						stats={social.hover.stats}
+					>
+						{#if social.href}
+							<a
+								href={social.href}
+								class="social-icon"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={social.name}
+							>
+								<NucleoIcon name={social.icon} size={21} />
+							</a>
+						{:else}
+							<span class="social-icon" role="img" aria-label={social.name}>
+								<NucleoIcon name={social.icon} size={21} />
+							</span>
+						{/if}
+					</SocialHoverCard>
+				{:else}
+					<a href={social.href} class="social-icon" aria-label={social.name}>
+						<NucleoIcon name={social.icon} size={21} />
+					</a>
+				{/if}
+			{/each}
 		</div>
 
 		<!-- Contributions -->
@@ -308,7 +296,16 @@
 				<span class="dot left" aria-hidden="true"></span>
 				<span class="dot right" aria-hidden="true"></span>
 			</div>
-			<Codeforces handle="mannlohchab" />
+			<div class="contest-stats">
+				<Codeforces handle="mannlohchab" />
+				<img
+					class="specialist"
+					src="/codeforces-specialist.png"
+					alt="Purple-haired coder wearing glasses at a desktop computer"
+					width="128"
+					height="128"
+				/>
+			</div>
 		</section>
 
 		<!-- Experience -->
@@ -701,23 +698,6 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		filter: grayscale(0.15) contrast(1.05);
-		transform: scale(1.08) translateY(2px);
-	}
-
-	.avatar-light {
-		display: block;
-	}
-
-	.avatar-dark {
-		display: none;
-	}
-
-	:global(.dark) .avatar-light {
-		display: none;
-	}
-
-	:global(.dark) .avatar-dark {
 		display: block;
 	}
 
@@ -957,22 +937,6 @@
 		gap: 0.65rem;
 	}
 
-	.social-block {
-		margin-top: 1.1rem;
-	}
-
-	.social-heading {
-		margin: 0 0 0.5rem;
-		font-size: 0.9rem;
-		font-weight: 400;
-		color: var(--text-muted);
-	}
-
-	.social-heading span {
-		font-weight: 600;
-		color: var(--text);
-	}
-
 	.cta-row {
 		gap: 0.65rem;
 		margin-top: 1.25rem;
@@ -1029,46 +993,88 @@
 		color: var(--accent);
 	}
 
-	.pill {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		padding: 0.45rem 0.85rem;
+	.social-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		color: var(--text);
 		border-radius: 6px;
-		border: 1px solid var(--border);
-		background: var(--card-bg);
-		color: var(--text-muted);
-		text-decoration: none;
-		font-size: 12px;
-		font-weight: 500;
-		transition:
-			background 0.2s ease,
-			color 0.2s ease,
-			border-color 0.2s ease;
+		transition: color 0.2s ease;
 	}
 
-	.pill:hover {
-		color: var(--text);
-		background: color-mix(in srgb, var(--card-bg) 70%, var(--text) 4%);
-	}
-
-	.pill-icon {
-		color: var(--text-muted);
-	}
-
-	.pill.is-static {
-		cursor: default;
-	}
-
-	.pill-icon :global(svg.nucleo-icon) {
-		flex-shrink: 0;
-		color: var(--text);
+	.social-icon:hover,
+	.social-icon:focus-visible {
+		color: var(--accent);
 	}
 
 	.section {
 		position: relative;
 		margin-top: 1.75rem;
 		scroll-margin-top: 6rem;
+	}
+
+	.contest-stats {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: clamp(8px, 3vw, 24px);
+	}
+
+	.specialist {
+		width: clamp(84px, 22vw, 132px);
+		clip-path: polygon(
+			9% 40%,
+			11% 33%,
+			15% 28%,
+			18% 26%,
+			12% 25%,
+			20% 22%,
+			28% 17%,
+			35% 14.5%,
+			40% 15%,
+			50% 13.5%,
+			56% 11.5%,
+			54% 16%,
+			51% 17%,
+			58% 19%,
+			65% 24%,
+			74% 25%,
+			71% 28%,
+			68% 29%,
+			72% 36%,
+			78% 37%,
+			75% 42%,
+			70% 45%,
+			70% 48%,
+			91% 47.5%,
+			93% 49%,
+			91% 73%,
+			81% 74%,
+			79% 78%,
+			84% 78%,
+			85% 81%,
+			82% 83%,
+			73% 84%,
+			66% 82%,
+			52% 84%,
+			42% 85%,
+			34% 84%,
+			30% 81%,
+			30% 76%,
+			34% 69%,
+			38% 66%,
+			30% 63%,
+			25% 64%,
+			22% 61%,
+			16% 63%,
+			16% 57%,
+			14% 51%,
+			11% 52%,
+			9% 46%
+		);
+		height: auto;
+		margin-top: 1rem;
 	}
 
 	.section-head {

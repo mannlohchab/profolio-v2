@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { stack, type GroupId } from '$lib/stack';
-	import portraitLight from '$lib/assets/image-light.webp';
-	import portraitDark from '$lib/assets/image.webp';
+	import pfp from '$lib/assets/sparkler.jpg';
 	import {
 		boardParts,
 		boardShadow,
@@ -146,16 +145,13 @@
 			<g class="machine board">
 				<path class="shadow" d={boardShadow} />
 				{@render drawn(boardParts)}
-				{#each [['light', portraitLight], ['dark', portraitDark]] as [look, href] (look)}
-					<image
-						class="portrait-{look}"
-						{href}
-						width="100"
-						height="100"
-						preserveAspectRatio="xMidYMid slice"
-						transform={portrait}
-					/>
-				{/each}
+				<image
+					href={pfp}
+					width="100"
+					height="100"
+					preserveAspectRatio="xMidYMid slice"
+					transform={portrait}
+				/>
 			</g>
 			{#each before as machine (machine.id)}{@render standing(machine)}{/each}
 		</svg>
@@ -304,15 +300,6 @@
 	.chalk {
 		stroke: var(--pale);
 		stroke-width: 1.2;
-	}
-
-	.portrait-dark,
-	:global(.dark) .portrait-light {
-		display: none;
-	}
-
-	:global(.dark) .portrait-dark {
-		display: inline;
 	}
 
 	.dark {

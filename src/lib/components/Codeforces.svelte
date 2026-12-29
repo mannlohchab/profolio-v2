@@ -124,7 +124,7 @@
 	dl {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem 2rem;
+		gap: 0.75rem 1rem;
 		margin: 0;
 	}
 
@@ -164,6 +164,7 @@
 
 	a {
 		justify-self: start;
+		overflow-wrap: anywhere;
 		color: var(--text-muted);
 	}
 
